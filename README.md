@@ -17,5 +17,7 @@ Project Tasks and Features
 Three main tasks will be implemented:
 
 HTTP Operator: Used to make an HTTP GET request to the NASA APOD API. The response is in JSON format and contains fields such as the title, explanation, and URL of the picture.
+
 Transformation: The extracted JSON data is processed in the transform task using Airflow's task decorator. Relevant fields like title, explanation, URL, and date are extracted and formatted for the database.
+
 Load: The transformed data is loaded into the PostgreSQL table using the Postgres hook. Different hooks are available in Airflow, such as the S3 hook for cloud storage.
