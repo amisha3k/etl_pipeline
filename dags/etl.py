@@ -9,7 +9,7 @@ import json
 #defining the dag
 with DAG(
     dag_id='nasa_apos_postgres',
-    start_date=datetime.now() - timedelta(days=1),
+    start_date=datetime(2025, 1, 1),
     schedule='@daily',
     catchup=False
 ) as dag:
@@ -58,7 +58,7 @@ with DAG(
     #step 4: Load the data into Postgres SQL
     @task
     def load_data_tp_postgres(apod_data):
-        postgres_hook=PostgresHook(postges_conn_id='my_postges_connection')
+        postgres_hook=PostgresHook(postgres_conn_id='my_postgres_connection')
         
         #sql insert query
         insert_query="""
