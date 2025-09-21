@@ -1,0 +1,28 @@
+version: '3'
+services:
+ postgres:
+   image: postgres:13
+   container_name: postgres_db
+   environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+   ports:  
+      - "5432:5432"
+   volumes:
+      - postgres_data:/var/lib/postgresql/data
+   networks:
+      - airflow_network     
+
+networks:
+   airflow_network:
+     external: false 
+
+           
+
+
+
+#A Postgres container (postgres_db) is started.
+#It creates a database with the user, password, and DB name you specify.
+#Data is stored in a persistent volume (postgres_data).
+#The container is attached to the airflow_network, so other services (like Airflow) can connect using postgres:5432.     
